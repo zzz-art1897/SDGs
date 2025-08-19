@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>學習證書</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .certificate {
+      background: white;
+      border: 8px solid #1e88e5;
+      border-radius: 12px;
+      padding: 40px;
+      width: 80%;
+      max-width: 800px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .certificate h1 {
+      color: #1e88e5;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .certificate h2 {
+      font-size: 28px;
+      margin: 20px 0;
+    }
+    .certificate p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 18px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate" id="certificate">
+    <h1>學習證書</h1>
+    <h2>恭喜你成為「平權達人」！</h2>
+    <p>這份證書頒發給：<br><strong id="username">使用者</strong></p>
+    <p>表彰你在 SDGs 性別平權學習活動中的優異表現。</p>
+    <p>日期：<span id="date"></span></p>
+    <button class="btn" onclick="downloadPDF()">下載 PDF</button>
+  </div>
+
+  <!-- 匯出 PDF 功能 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <script>
+    // 自動填入日期
+    document.getElementById("date").textContent = new Date().toLocaleDateString();
+
+    // 下載 PDF
+    function downloadPDF(){
+      const element = document.getElementById("certificate");
+      html2pdf().from(element).save("certificate.pdf");
+    }
+  </script>
+</body>
+</html>
+
